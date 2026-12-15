@@ -109,3 +109,27 @@ document.addEventListener('gesturestart', e=>e.preventDefault(), {passive:false}
 document.addEventListener('touchmove', e=>{
  if(e.touches.length>1 && e.cancelable) e.preventDefault()
 }, {passive:false})
+
+// Cancel the browser's tap gesture, forwarding only stationary button taps.
+let tap
+const touchOptions={capture:true,passive:false}
+document.addEventListener('touchstart',e=>{
+ const t=e.touches[0]
+ tap=e.touches.length===1?{x:t.clientX,y:t.clientY,button:e.target.closest('button')}:null
+},touchOptions)
+function moved(t){
+ return Math.hypot(t.clientX-tap.x,t.clientY-tap.y)>12
+}
+document.addEventListener('touchmove',e=>{
+ if(tap && moved(e.touches[0])) tap=null
+},touchOptions)
+document.addEventListener('touchcancel',()=>{tap=null},touchOptions)
+document.addEventListener('touchend',e=>{
+ const t=e.changedTouches[0]
+ const button=tap && !moved(t) && tap.button
+ tap=null
+ if(!e.cancelable || e.defaultPrevented) return
+ e.preventDefault()
+ if(button && !button.disabled && button.contains(document.elementFromPoint(t.clientX,t.clientY))) button.click()
+},touchOptions)
+document.addEventListener('dblclick',e=>e.preventDefault(),true)
