@@ -25,3 +25,4 @@ dialog{color:inherit;max-width:min(420px,90%);line-height:1.5}
 dialog::backdrop{background:#102e4799}
 form{margin:16px 0 5px}
 @media(max-width:600px){body{font-size:14px}canvas{height:36vh;object-fit:cover}article,footer{padding:13px}button{padding:12px 4px}footer button{padding:10px}.actions{gap:6px}footer b{display:block;width:fit-content;margin-top:5px}}
+html,body,dialog{touch-action:pan-x pan-y}
