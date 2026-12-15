@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{margin:0;color:#162e43;background:#fff6dc;background-image:radial-gradient(#eddfbf 1px,transparent 1px);background-size:17px 17px;font:bold 18px 'Courier New',monospace}
+main{width:min(900px,94%);margin:3vh auto}
+header,footer,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font:1000 clamp(34px,6vw,62px)/1 system-ui;letter-spacing:-.065em;margin:0 0 20px;text-transform:uppercase;text-shadow:0 4px #ffa75e}
+section,article,footer,button,dialog{border:3px solid #162e43;border-radius:14px;background:#fffdf2;box-shadow:0 5px #162e43}
+section{position:relative;overflow:hidden;background:#56c9ce}
+canvas{display:block;width:100%;image-rendering:pixelated}
+section div{position:absolute;top:12px;background:#12364ce8;color:white;padding:7px 11px;border-radius:7px;font-size:.85em}
+#count{left:12px}#ready{right:12px;color:#ffe287}
+article,footer{margin-top:19px;padding:20px}
+button{font:inherit;padding:12px 18px;cursor:pointer;background:#ffac79;box-shadow:0 4px #162e43;touch-action:manipulation}
+button:enabled:active{transform:translateY(4px);box-shadow:none}
+button:disabled{background:#e1e4dd!important;color:#68727a;cursor:default}
+#help{background:white;border-radius:50%;padding:8px 14px;margin-bottom:14px}
+.actions button{flex:1;background:#9de1ff}
+#feed{background:#ffdc65}#collect{background:#86e5a6}
+progress{display:block;width:100%;height:18px;margin:10px 0 19px;appearance:none;background:#eee6cf;border:2px solid;border-radius:6px;overflow:hidden}
+progress::-webkit-progress-bar{background:#eee6cf}
+progress::-webkit-progress-value{background:#42ca91}
+progress::-moz-progress-bar{background:#42ca91}
+footer b{background:#ffe9af;padding:4px 8px;border-radius:5px}
+p{text-align:center;font-size:.88em}
+dialog{color:inherit;max-width:min(420px,90%);line-height:1.5}
+dialog::backdrop{background:#102e4799}
+form{margin:16px 0 5px}
+@media(max-width:600px){body{font-size:14px}canvas{height:36vh;object-fit:cover}article,footer{padding:13px}button{padding:12px 4px}footer button{padding:10px}.actions{gap:6px}footer b{display:block;width:fit-content;margin-top:5px}}
