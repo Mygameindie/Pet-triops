@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), canvas=$('canvas'), c=canvas.getContext('2d')
-let start=Date.now(), state={pond:[start-38000,start-21000,start-12000],stock:0,eaten:0,last:0}
-try{state=JSON.parse(localStorage.eatTriops)||state}catch{}
+let start=Date.now(), state={pond:[start-38000,start-21000,start-12000],stock:0,last:0}
+try{const {pond,stock,last}=JSON.parse(localStorage.eatTriops);state={pond,stock,last}}catch{}
 const age=b=>(Date.now()-b)/1000
 function show(msg){
  $('p').textContent=msg
@@ -15,10 +15,8 @@ function update(){
  $('#stage').textContent=!a.length?'Empty pond':'Oldest · '+(ready?'Adult':best>=25?'Juvenile':best>=5?'Hatchling':'Egg')
  $('#percent').textContent=($('progress').value=Math.min(100,Math.floor(best*100/60)))+'%'
  $('#stock').textContent=state.stock
- $('#score').textContent=state.eaten
  $('#hatch').disabled=a.length>=8
  $('#collect').disabled=!ready
- $('#eat').disabled=!state.stock
  $('#feed').disabled=!!wait||!a.some(x=>x>=5&&x<60)
  $('#feed').textContent=wait?'Feed '+wait+'s':'Feed'
 }
@@ -33,7 +31,6 @@ $('#collect').onclick=()=>{
  state.pond.splice(state.pond.indexOf(Math.min(...state.pond)),1)
  state.stock++;show('Adult moved to your collection.')
 }
-$('#eat').onclick=()=>{state.stock--;state.eaten++;show('Crunch! +1 eaten.')}
 show('Feed your Triops to help them grow faster.')
 setInterval(update,200)
 
