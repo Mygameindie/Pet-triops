@@ -103,3 +103,9 @@ function draw(){
  requestAnimationFrame(draw)
 }
 draw()
+
+// Block Safari pinch gestures while keeping single-finger scrolling.
+document.addEventListener('gesturestart', e=>e.preventDefault(), {passive:false})
+document.addEventListener('touchmove', e=>{
+ if(e.touches.length>1 && e.cancelable) e.preventDefault()
+}, {passive:false})
